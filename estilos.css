@@ -1,0 +1,309 @@
+
+/* DISEÑO GENERAL */
+* {
+    margin: 0; /* Quita los margenes */
+    padding: 0; /* Quita los espacios */
+    box-sizing: border-box; /* Controla los tamaños */
+    font-family: Arial, sans-serif; /* Tipo de letra */
+}
+
+body {
+    background: #f1f5f9; /* Fondo de la pagina */
+    color: #243b53; /* Color de las letras */
+}
+
+/* CONTENEDOR PRINCIPAL */
+.contenedor {
+    display: flex; /* Coloca menu y contenido juntos */
+    min-height: 100vh; /* Ocupa toda la pantalla */
+}
+
+/* MENU LATERAL */
+.sidebar {
+    width: 250px; /* Ancho del menu */
+    background: white; /* Fondo blanco */
+    padding: 25px; /* Espacio interior */
+    border-right: 1px solid #ddd; /* Linea divisoria */
+}
+
+.sidebar h2 {
+    color: #2878c8; /* Color del titulo */
+    margin-bottom: 10px; /* Espacio inferior */
+}
+
+.subtitulo {
+    color: #8293a5; /* Color del subtitulo */
+    margin-bottom: 35px; /* Separacion inferior */
+}
+
+/* ENLACES DEL MENU */
+nav a {
+    display: block; /* Cada enlace en una linea */
+    padding: 15px; /* Espacio interior */
+    margin-bottom: 10px; /* Separacion */
+    text-decoration: none; /* Quita subrayado */
+    color: #40556b; /* Color del texto */
+    border-radius: 8px; /* Esquinas redondeadas */
+}
+
+nav a:hover,
+nav a.activo {
+    background: #e5f0ff; /* Fondo azul claro */
+    color: #2878c8; /* Letras azules */
+}
+
+/* CONTENIDO PRINCIPAL */
+.contenido {
+    flex: 1; /* Ocupa el espacio restante */
+    padding: 35px; /* Espacio alrededor */
+}
+
+/* TITULOS */
+.encabezado h1 {
+    font-size: 30px; /* Tamaño del titulo */
+    margin-bottom: 10px; /* Separacion inferior */
+}
+
+.encabezado p {
+    color: #8293a5; /* Color de descripcion */
+    margin-bottom: 30px; /* Espacio inferior */
+}
+
+.pagina h1 {
+    margin-bottom: 15px; /* Separacion del titulo */
+}
+
+/* TARJETAS DE RESUMEN */
+.resumen {
+    display: grid; /* Organiza las tarjetas */
+    grid-template-columns: repeat(3, 1fr); /* Tres columnas */
+    gap: 20px; /* Espacio entre tarjetas */
+    margin-bottom: 30px; /* Separacion inferior */
+}
+
+.tarjeta {
+    background: white; /* Fondo blanco */
+    padding: 25px; /* Espacio interior */
+    border-radius: 15px; /* Esquinas redondeadas */
+}
+
+.tarjeta h3 {
+    color: #8293a5; /* Color del nombre */
+    font-size: 16px; /* Tamaño del texto */
+    margin-bottom: 15px; /* Separacion */
+}
+
+.numero {
+    color: #2878c8; /* Color de numeros */
+    font-size: 30px; /* Tamaño de numeros */
+    font-weight: bold; /* Letras gruesas */
+}
+
+/* SECCIONES */
+.seccion {
+    background: white; /* Fondo blanco */
+    padding: 25px; /* Espacio interior */
+    margin-bottom: 25px; /* Separacion */
+    border-radius: 15px; /* Esquinas redondeadas */
+}
+
+.seccion h2 {
+    margin-bottom: 20px; /* Espacio inferior */
+}
+
+/* TARJETAS DE MEDICAMENTOS */
+.medicamento-card {
+    display: flex; /* Acomoda icono e informacion */
+    gap: 20px; /* Separacion */
+    padding: 20px; /* Espacio interior */
+    border: 1px solid #e2e8f0; /* Borde */
+    border-radius: 12px; /* Esquinas redondeadas */
+    margin-bottom: 15px; /* Separacion inferior */
+    background: white; /* Fondo blanco */
+}
+
+.medicamento-icono {
+    font-size: 35px; /* Tamaño del icono */
+}
+
+.medicamento-info h3 {
+    color: #2878c8; /* Color del medicamento */
+    margin-bottom: 10px; /* Separacion */
+}
+
+.medicamento-info p {
+    margin-bottom: 8px; /* Espacio entre datos */
+}
+
+/* MENSAJES SIN INFORMACION */
+.mensaje-vacio {
+    text-align: center; /* Centra el mensaje */
+    padding: 40px; /* Espacio interior */
+    color: #8293a5; /* Color del texto */
+}
+
+.mensaje-vacio span {
+    display: block; /* Icono en otra linea */
+    font-size: 40px; /* Tamaño del icono */
+    margin-bottom: 15px; /* Separacion */
+}
+
+/* BOTONES GENERALES */
+button {
+    cursor: pointer; /* Cambia el cursor */
+    border: none; /* Quita el borde */
+    border-radius: 8px; /* Redondea esquinas */
+    padding: 12px 18px; /* Espacio interior */
+}
+
+.btn-agregar {
+    background: #2878c8; /* Fondo azul */
+    color: white; /* Letras blancas */
+    font-size: 16px; /* Tamaño del texto */
+}
+
+.btn-agregar:hover {
+    background: #1d5fa3; /* Azul oscuro al pasar */
+}
+
+/* VENTANA EMERGENTE */
+.modal {
+    display: none; /* Oculta la ventana */
+    position: fixed; /* Mantiene posicion fija */
+    inset: 0; /* Ocupa toda la pantalla */
+    background: rgba(0, 0, 0, 0.5); /* Fondo oscuro */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+}
+
+.modal-contenido {
+    background: white; /* Fondo blanco */
+    padding: 30px; /* Espacio interior */
+    width: 90%; /* Ancho adaptable */
+    max-width: 450px; /* Ancho maximo */
+    border-radius: 15px; /* Esquinas redondeadas */
+}
+
+.modal-contenido h2 {
+    margin-bottom: 10px; /* Separacion */
+}
+
+.modal-contenido p {
+    color: #8293a5; /* Color del texto */
+    margin-bottom: 20px; /* Espacio inferior */
+}
+
+/* FORMULARIO */
+form label {
+    display: block; /* Etiqueta en otra linea */
+    margin-bottom: 6px; /* Separacion */
+    font-weight: bold; /* Texto en negrita */
+}
+
+form input {
+    width: 100%; /* Ocupa todo el ancho */
+    padding: 11px; /* Espacio interior */
+    margin-bottom: 15px; /* Separacion */
+    border: 1px solid #ccc; /* Borde gris */
+    border-radius: 7px; /* Esquinas redondeadas */
+}
+
+.modal-botones {
+    display: flex; /* Coloca botones juntos */
+    justify-content: flex-end; /* Alinea a la derecha */
+    gap: 10px; /* Espacio entre botones */
+}
+
+.modal-botones button[type="submit"] {
+    background: #2878c8; /* Fondo azul */
+    color: white; /* Letras blancas */
+}
+
+.modal-botones button[type="button"] {
+    background: #e2e8f0; /* Fondo gris */
+}
+
+/* BOTON PARA EDITAR */
+.btn-editar {
+    background: #2879ce; /* Fondo azul */
+    color: white; /* Letras blancas */
+    padding: 10px; /* Espacio interior */
+    border-radius: 8px; /* Esquinas redondeadas */
+    margin: 5px; /* Separacion */
+}
+
+/* BOTON PARA ELIMINAR */
+.btn-eliminar {
+    background: #e74c3c; /* Fondo rojo */
+    color: white; /* Letras blancas */
+    padding: 10px; /* Espacio interior */
+    border-radius: 8px; /* Esquinas redondeadas */
+    margin: 5px; /* Separacion */
+}
+
+/* EFECTO DE LOS BOTONES */
+.btn-editar:hover,
+.btn-eliminar:hover {
+    opacity: 0.8; /* Reduce opacidad */
+}
+
+/* ADAPTACION PARA TABLETS */
+@media (max-width: 900px) {
+
+    .contenedor {
+        flex-direction: column; /* Menu arriba */
+    }
+
+    .sidebar {
+        width: 100%; /* Menu completo */
+    }
+
+    .resumen {
+        grid-template-columns: repeat(2, 1fr); /* Dos columnas */
+    }
+}
+
+/* ADAPTACION PARA CELULARES */
+@media (max-width: 600px) {
+
+    .sidebar nav {
+        display: flex; /* Menu en fila */
+        flex-wrap: wrap; /* Permite saltar de linea */
+        gap: 8px; /* Separacion */
+    }
+
+    .sidebar nav a {
+        font-size: 14px; /* Texto mas pequeño */
+        padding: 10px; /* Menos espacio */
+    }
+
+    .contenido {
+        padding: 15px; /* Reduce margenes */
+    }
+
+    .encabezado h1 {
+        font-size: 23px; /* Reduce titulo */
+    }
+
+    .resumen {
+        grid-template-columns: 1fr; /* Una columna */
+    }
+
+    .seccion {
+        padding: 15px; /* Reduce espacio */
+    }
+
+    .medicamento-card {
+        flex-direction: column; /* Elementos verticales */
+    }
+
+    .btn-agregar {
+        width: 100%; /* Boton completo */
+    }
+
+    .modal-contenido {
+        width: 90%; /* Ancho adaptable */
+        max-height: 90vh; /* Limita altura */
+        overflow-y: auto; /* Permite desplazamiento */
+    }
+}

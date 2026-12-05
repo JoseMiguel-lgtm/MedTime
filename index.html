@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedTime - Mi salud a tiempo</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div class="contenedor">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar">
+        <h2>💊 MedTime</h2>
+        <p class="subtitulo">Tu salud, organizada</p>
+
+        <nav>
+            <a href="#" class="activo" data-seccion="inicio">🏠 Inicio</a>
+            <a href="#" data-seccion="medicamentos">💊 Mis medicamentos</a>
+            <a href="#" data-seccion="horarios">⏰ Horarios</a>
+            <a href="#" data-seccion="historial">📋 Historial</a>
+        </nav>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <main class="contenido">
+
+        <!-- INICIO -->
+        <section id="inicio" class="pagina">
+            <header class="encabezado">
+                <h1>TOMA TU MEDICAMENTO A TIEMPO</h1>
+                <p>Organiza tus tratamientos y no olvides tus tomas.</p>
+            </header>
+
+            <section class="resumen">
+                <div class="tarjeta">
+                    <h3>Medicamentos registrados</h3>
+                    <p class="numero" id="totalMedicamentos">0</p>
+                </div>
+
+                <div class="tarjeta">
+                    <h3>Tomas de hoy</h3>
+                    <p class="numero" id="totalTomas">0</p>
+                </div>
+
+                <div class="tarjeta">
+                    <h3>Pendientes</h3>
+                    <p class="numero" id="totalPendientes">0</p>
+                </div>
+            </section>
+
+            <section class="seccion">
+                <h2>Mis medicamentos registrados</h2>
+                <div id="listaInicio" class="lista-medicamentos">
+                    <div class="mensaje-vacio">
+                        <span>💊</span>
+                        <p>Aún no tienes medicamentos registrados.</p>
+                        <p>Agrega tu primer medicamento para comenzar.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="seccion">
+                <h2>⏰ Tomas de hoy</h2>
+                <div id="listaTomas" class="lista-medicamentos">
+                    <div class="mensaje-vacio">
+                        <span>⏰</span>
+                        <p>No tienes tomas programadas.</p>
+                    </div>
+                </div>
+            </section>
+
+            <button class="btn-agregar" type="button">
+                + Agregar medicamento
+            </button>
+        </section>
+
+        <!-- MEDICAMENTOS -->
+        <section id="medicamentos" class="pagina" hidden>
+            <h1>💊 Mis medicamentos</h1>
+            <p>Consulta tus medicamentos registrados.</p>
+
+            <div id="listaMedicamentos" class="lista-medicamentos"></div>
+
+            <button class="btn-agregar" type="button">
+                + Agregar medicamento
+            </button>
+        </section>
+
+        <!-- HORARIOS -->
+        <section id="horarios" class="pagina" hidden>
+            <h1>⏰ Horarios</h1>
+            <p>Consulta los horarios de tus medicamentos.</p>
+
+            <div id="listaHorarios" class="lista-medicamentos">
+                <div class="mensaje-vacio">
+                    <span>⏰</span>
+                    <p>Aún no hay horarios registrados.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISTORIAL -->
+        <section id="historial" class="pagina" hidden>
+            <h1>📋 Historial</h1>
+            <p>Consulta las actividades realizadas.</p>
+
+            <div id="listaHistorial" class="lista-medicamentos">
+                <div class="mensaje-vacio">
+                    <span>📋</span>
+                    <p>Aún no hay actividades registradas.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- VENTANA PARA AGREGAR MEDICAMENTO -->
+<div id="modalMedicamento" class="modal">
+    <div class="modal-contenido">
+
+        <h2>Agregar medicamento</h2>
+        <p>Registra los datos de ejemplo para organizar tus tomas.</p>
+
+        <form id="formMedicamento">
+
+            <label>Nombre del medicamento</label>
+            <input type="text" name="nombre" required>
+
+            <label>Dosis indicada</label>
+            <input type="text" name="dosis"
+                   placeholder="Ej. Según receta médica" required>
+
+            <label>Fecha de inicio</label>
+            <input type="date" name="fecha_inicio" required>
+
+            <label>Fecha de finalización</label>
+            <input type="date" name="fecha_fin">
+
+          <label>Frecuencia</label>
+            <input type="text" name="frecuencia"
+            placeholder="Ej. 1 minuto o 8 horas" required>
+
+            <label>Hora de la toma</label>
+            <input type="time" name="hora" required>
+
+            <div class="modal-botones">
+                <button type="button" id="cerrarModal">
+                    Cancelar
+                </button>
+
+                <button type="submit">
+                    Agregar medicamento
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
